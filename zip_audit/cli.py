@@ -32,6 +32,8 @@ def build_parser():
 
 # Human readable block for one archive.
 def format_report(report):
+    if not report:
+        raise ValueError("Report is missing or falsy")
     counts = report.counts
     head = (
         report.path
