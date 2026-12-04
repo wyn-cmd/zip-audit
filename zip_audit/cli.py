@@ -61,6 +61,10 @@ def format_report(report):
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
+        # reject a non positive max ratio early and exit nonzero
+    if args.max_ratio <= 0:
+        print("max_ratio must be greater than zero", file=sys.stderr)
+        return 2
     limits = Limits(
         max_uncompressed_bytes=int(args.max_uncompressed_mib * MIB),
         max_ratio=args.max_ratio,
