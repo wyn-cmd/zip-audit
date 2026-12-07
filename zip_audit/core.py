@@ -179,8 +179,8 @@ def audit(path, limits=None):
                 Finding("directory-with-data", "low", name, "directory entry also carries file data")
             )
 
-        if not name.strip():
-            findings.append(Finding("empty-name", "medium", "", "entry has an empty name"))
+        if not name.strip() or name == "/":
+            findings.append(Finding("empty-name", "medium", "", "entry has an empty or root-only name"))
 
     if len(infos) > limits.max_entries:
         findings.append(
