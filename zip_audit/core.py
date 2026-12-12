@@ -86,6 +86,8 @@ class Report:
 
 # Split an entry name on either separator so windows style paths are caught too.
 def _parts(name):
+    if name is None:
+        name = ""
     return [p for p in re.split(r"[\\/]", name)]
 
 
