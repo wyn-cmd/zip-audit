@@ -65,6 +65,12 @@ def main(argv=None):
     if args.max_ratio <= 0:
         print("max_ratio must be greater than zero", file=sys.stderr)
         return 2
+    if args.max_entries <= 0:
+        print("max_entries must be greater than zero", file=sys.stderr)
+        return 2
+    if args.max_uncompressed_mib <= 0:
+        print("max_uncompressed_mib must be greater than zero", file=sys.stderr)
+        return 2
     limits = Limits(
         max_uncompressed_bytes=int(args.max_uncompressed_mib * MIB),
         max_ratio=args.max_ratio,
